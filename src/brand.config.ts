@@ -4,7 +4,7 @@ export const brand = {
   name: 'Carlito',
   tagline: 'Estilo y precision en cada corte',
   about: 'Cuidando tu imagen. Reserva en segundos y llega sin espera.',
-  theme: 'Peluqueria' as ThemeName,
+  theme: 'barberia' as ThemeName,
   logoUrl: '',
   heroImageUrl: '',
   locale: 'es-BO',
