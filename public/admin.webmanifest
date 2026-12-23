@@ -1,8 +1,8 @@
 {
   "id": "/admin",
-  "name": "Barbería Mio Admin",
-  "short_name": "Mio Admin",
-  "description": "Panel administrativo de Barbería Mio",
+  "name": "Pablito Admin",
+  "short_name": "Admin",
+  "description": "Panel administrativo de Pablito",
   "lang": "es",
   "start_url": "/admin",
   "scope": "/admin",

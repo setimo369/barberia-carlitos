@@ -1,7 +1,7 @@
 import type { ThemeName } from './themes'
 
 export const brand = {
-  name: 'Carlito',
+  name: 'Pablito',
   tagline: 'Estilo y precision en cada corte',
   about: 'Cuidando tu imagen. Reserva en segundos y llega sin espera.',
   theme: 'barberia' as ThemeName,
