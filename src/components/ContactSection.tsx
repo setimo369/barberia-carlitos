@@ -23,8 +23,9 @@ export default function ContactSection() {
     lon !== 0
 
   const delta = 0.004
+  const bbox = `${lon - delta},${lat - delta},${lon + delta},${lat + delta}`
   const osmUrl = hasCoords
-    ? `https://openstreetmap.org{lon - delta}%2C${lat - delta}%2C${lon + delta}%2C${lat + delta}&layer=mapnik&marker=${lat}%2C${lon}`
+    ? `https://openstreetmap.org{encodeURIComponent(bbox)}&layer=mapnik&marker=${lat},${lon}`
     : null
 
   const directionsUrl =
