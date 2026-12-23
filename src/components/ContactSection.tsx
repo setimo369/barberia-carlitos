@@ -11,24 +11,28 @@ export default function ContactSection() {
 
   const { latitude, longitude, address, whatsapp } = settings
   const businessName = settings.business_name || brand.name
+
+  const lat = Number(latitude)
+  const lon = Number(longitude)
   const hasCoords =
     latitude !== null &&
     longitude !== null &&
-    !Number.isNaN(Number(latitude)) &&
-    !Number.isNaN(Number(longitude))
+    !Number.isNaN(lat) &&
+    !Number.isNaN(lon) &&
+    lat !== 0 &&
+    lon !== 0
 
-  const embedQuery = hasCoords
-    ? `${latitude},${longitude}`
-    : address
-      ? encodeURIComponent(address)
-      : null
+  const delta = 0.004
+  const osmUrl = hasCoords
+    ? `https://openstreetmap.org{lon - delta}%2C${lat - delta}%2C${lon + delta}%2C${lat + delta}&layer=mapnik&marker=${lat}%2C${lon}`
+    : null
 
   const directionsUrl =
     settings.maps_url ||
     (hasCoords
-      ? `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`
+      ? `https://google.com{lat},${lon}`
       : address
-        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+        ? `https://google.com{encodeURIComponent(address)}`
         : null)
 
   const socials = Object.entries(brand.social).filter(([, url]) => url)
@@ -53,11 +57,10 @@ export default function ContactSection() {
         <div>
           <h2 className="mb-3 text-xl font-bold">Dónde estamos</h2>
           {address && <p className="mb-3 text-muted">{address}</p>}
-          {embedQuery && (
+          {osmUrl && (
             <iframe
               title="Ubicación en el mapa"
-              src={`https://maps.google.com/maps?q=${embedQuery}&hl=es&z=16&output=embed`}
-              referrerPolicy="no-referrer-when-downgrade"
+              src={osmUrl}
               className="mb-3 h-56 w-full rounded-brand border border-line bg-surface"
             />
           )}
