@@ -7,6 +7,7 @@ import { whatsappLink } from '../lib/time'
 export default function ContactSection() {
   const { settings, hours } = useBusiness()
   const schedule = useMemo(() => buildSchedule(hours), [hours])
+
   if (!settings) return null
 
   const { latitude, longitude, address, whatsapp } = settings
@@ -22,30 +23,28 @@ export default function ContactSection() {
     lat !== 0 &&
     lon !== 0
 
-  const osmUrl = useMemo(() => {
-    if (!hasCoords) return null
+  let osmUrl: string | null = null
+  if (hasCoords) {
     const delta = 0.004
     const url = new URL('/export/embed.html', 'https://openstreetmap.org')
     url.searchParams.set('bbox', `${lon - delta},${lat - delta},${lon + delta},${lat + delta}`)
     url.searchParams.set('layer', 'mapnik')
     url.searchParams.set('marker', `${lat},${lon}`)
-    return url.toString()
-  }, [hasCoords, lat, lon])
+    osmUrl = url.toString()
+  }
 
-  const directionsUrl = useMemo(() => {
-    if (settings.maps_url) return settings.maps_url
+  let directionsUrl: string | null = settings.maps_url || null
+  if (!directionsUrl) {
     const url = new URL('/maps/search/', 'https://google.com')
     url.searchParams.set('api', '1')
     if (hasCoords) {
       url.searchParams.set('query', `${lat},${lon}`)
-      return url.toString()
-    }
-    if (address) {
+      directionsUrl = url.toString()
+    } else if (address) {
       url.searchParams.set('query', address)
-      return url.toString()
+      directionsUrl = url.toString()
     }
-    return null
-  }, [settings.maps_url, hasCoords, lat, lon, address])
+  }
 
   const socials = Object.entries(brand.social).filter(([, url]) => url)
 
