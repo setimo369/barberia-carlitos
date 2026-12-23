@@ -22,19 +22,30 @@ export default function ContactSection() {
     lat !== 0 &&
     lon !== 0
 
-  const delta = 0.004
-  const bbox = `${lon - delta},${lat - delta},${lon + delta},${lat + delta}`
-  const osmUrl = hasCoords
-    ? `https://openstreetmap.org{encodeURIComponent(bbox)}&layer=mapnik&marker=${lat},${lon}`
-    : null
+  const osmUrl = useMemo(() => {
+    if (!hasCoords) return null
+    const delta = 0.004
+    const url = new URL('/export/embed.html', 'https://openstreetmap.org')
+    url.searchParams.set('bbox', `${lon - delta},${lat - delta},${lon + delta},${lat + delta}`)
+    url.searchParams.set('layer', 'mapnik')
+    url.searchParams.set('marker', `${lat},${lon}`)
+    return url.toString()
+  }, [hasCoords, lat, lon])
 
-  const directionsUrl =
-    settings.maps_url ||
-    (hasCoords
-      ? `https://google.com{lat},${lon}`
-      : address
-        ? `https://google.com{encodeURIComponent(address)}`
-        : null)
+  const directionsUrl = useMemo(() => {
+    if (settings.maps_url) return settings.maps_url
+    const url = new URL('/maps/search/', 'https://google.com')
+    url.searchParams.set('api', '1')
+    if (hasCoords) {
+      url.searchParams.set('query', `${lat},${lon}`)
+      return url.toString()
+    }
+    if (address) {
+      url.searchParams.set('query', address)
+      return url.toString()
+    }
+    return null
+  }, [settings.maps_url, hasCoords, lat, lon, address])
 
   const socials = Object.entries(brand.social).filter(([, url]) => url)
 
