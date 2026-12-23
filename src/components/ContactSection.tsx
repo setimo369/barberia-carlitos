@@ -10,7 +10,19 @@ export default function ContactSection() {
   if (!settings) return null
 
   const { latitude, longitude, address, whatsapp } = settings
-  const hasCoords = latitude !== null && longitude !== null
+  const businessName = settings.business_name || brand.name
+  const hasCoords =
+    latitude !== null &&
+    longitude !== null &&
+    !Number.isNaN(Number(latitude)) &&
+    !Number.isNaN(Number(longitude))
+
+  const embedQuery = hasCoords
+    ? `${latitude},${longitude}`
+    : address
+      ? encodeURIComponent(address)
+      : null
+
   const directionsUrl =
     settings.maps_url ||
     (hasCoords
@@ -41,12 +53,12 @@ export default function ContactSection() {
         <div>
           <h2 className="mb-3 text-xl font-bold">Dónde estamos</h2>
           {address && <p className="mb-3 text-muted">{address}</p>}
-          {hasCoords && (
+          {embedQuery && (
             <iframe
               title="Ubicación en el mapa"
-              loading="lazy"
-              src={`https://maps.google.com/maps?q=${latitude},${longitude}&z=16&output=embed`}
-              className="mb-3 h-56 w-full rounded-brand border border-line"
+              src={`https://maps.google.com/maps?q=${embedQuery}&hl=es&z=16&output=embed`}
+              referrerPolicy="no-referrer-when-downgrade"
+              className="mb-3 h-56 w-full rounded-brand border border-line bg-surface"
             />
           )}
           {directionsUrl && (
@@ -68,7 +80,7 @@ export default function ContactSection() {
           <div className="flex flex-wrap gap-3">
             {whatsapp && (
               <a
-                href={whatsappLink(whatsapp, `Hola ${brand.name}, quisiera hacer una consulta.`)}
+                href={whatsappLink(whatsapp, `Hola ${businessName}, quisiera hacer una consulta.`)}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-brand bg-[#25D366] px-4 py-2 font-semibold text-white"

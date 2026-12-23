@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { brand } from '../brand.config'
 import ContactSection from '../components/ContactSection'
@@ -25,6 +25,11 @@ function Photo({ url, name, className }: { url: string | null; name: string; cla
 export default function Home() {
   const { settings, services, staff, loading, error } = useBusiness()
   const symbol = settings?.currency_symbol ?? 'Bs'
+  const businessName = settings?.business_name || brand.name
+
+  useEffect(() => {
+    document.title = businessName
+  }, [businessName])
 
   const groups = useMemo(() => {
     const map = new Map<string, Service[]>()
@@ -50,9 +55,9 @@ export default function Home() {
         }
       >
         {brand.logoUrl ? (
-          <img src={brand.logoUrl} alt={brand.name} className="mx-auto h-20" />
+          <img src={brand.logoUrl} alt={businessName} className="mx-auto h-20" />
         ) : (
-          <h1 className="text-4xl font-bold text-primary">{brand.name}</h1>
+          <h1 className="text-4xl font-bold text-primary">{businessName}</h1>
         )}
         <p className="mt-2 text-muted">{brand.tagline}</p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">

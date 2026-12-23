@@ -37,6 +37,12 @@ export default function AdminLayout() {
     typeof Notification === 'undefined' ? 'unsupported' : Notification.permission,
   )
 
+  const businessName = settings?.business_name || brand.name
+
+  useEffect(() => {
+    document.title = `${businessName} · Admin`
+  }, [businessName])
+
   const tzRef = useRef(settings?.timezone ?? 'America/La_Paz')
   tzRef.current = settings?.timezone ?? 'America/La_Paz'
 
@@ -44,7 +50,7 @@ export default function AdminLayout() {
     const url = new URL('https://api.whatsapp.com/send')
     url.searchParams.set(
       'text',
-      `¡Hola! Te comparto la app de ${brand.name} para que reserves tu corte fácil sin esperar 💈\nEntra aquí y toca "Instalar app": ${window.location.origin}`,
+      `¡Hola! Te comparto la app de ${businessName} para que reserves tu corte fácil sin esperar 💈\nEntra aquí y toca "Instalar app": ${window.location.origin}`,
     )
     return url.toString()
   })()
@@ -100,7 +106,7 @@ export default function AdminLayout() {
       <header className="sticky top-0 z-30 border-b border-line bg-bg/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link to="/admin" className="font-display text-lg font-bold text-primary">
-            {brand.name} · Admin
+            {businessName} · Admin
           </Link>
           <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-sm">
             <a
@@ -112,7 +118,7 @@ export default function AdminLayout() {
               Enviar app por WhatsApp
             </a>
 
-            <InstallButton compact label="Instalar panel" appName={`${brand.name} Admin`} />
+            <InstallButton compact label="Instalar panel" appName={`${businessName} Admin`} />
 
             {perm === 'default' && (
               <button type="button" onClick={() => void enableNotifications()} className="text-primary underline">
