@@ -1,16 +1,26 @@
-Cambios del panel instalable. Descomprime este zip en la carpeta raíz de tu proyecto
-(donde está package.json) y acepta reemplazar los archivos.
+========================================================
+GUÍA RÁPIDA PARA ENTREGAR LA APP A UN CLIENTE NUEVO
+========================================================
 
-Archivos (todos completos):
-  index.html
-  scripts/generate-icons.ts
-  src/pages/Home.tsx
-  src/admin/AdminLogin.tsx
-  src/admin/AdminLayout.tsx          (conserva tu botón "Enviar app por WhatsApp")
-  src/components/InstallButton.tsx
-  src/admin/AdminAppointments.tsx    (recordatorios por WhatsApp, del paso 5)
-  src/admin/adminApi.ts              (idem)
-  src/lib/types.ts                   (idem)
+1. CAMBIAR NOMBRE E ÍCONOS EN 1 COMANDO (VS Code):
+   Abre la terminal y ejecuta:
+   npm run cliente "Nombre del Negocio"
+   git add .; git commit -m "Configurar cliente"; git push
 
-No se toca src/brand.config.ts, así que se mantiene "Barbería Nemo".
-Luego: npm run build para comprobar, y Commit + Push en GitHub Desktop.
+   * Esto actualiza automáticamente:
+     - El nombre base (src/brand.config.ts)
+     - Los íconos de pantalla y el nombre de la app instalable (PWA)
+     - El despliegue en Vercel
+
+2. AJUSTES DEL CLIENTE EN VIVO (SIN TOCAR CÓDIGO):
+   Entra a tu-web.vercel.app/admin/ajustes con el usuario del cliente:
+   - Nombre del negocio: cambia en cadena la portada, cabecera Admin, pestaña y WhatsApp.
+   - Dirección y coordenadas: actualiza el mapa y el botón "Cómo llegar".
+   - WhatsApp, moneda y horarios: se aplican al instante.
+
+3. BASE DE DATOS SEPARADA POR CLIENTE (SUPABASE):
+   - Cada cliente debe tener su propio proyecto en Supabase y su propio
+     proyecto en Vercel con sus propias variables VITE_SUPABASE_URL y
+     VITE_SUPABASE_ANON_KEY.
+   - Registra el UID del dueño en la tabla public.admin_users.
+========================================================
